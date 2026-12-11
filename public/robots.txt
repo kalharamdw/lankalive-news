@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lankalive.lk/sitemap.xml

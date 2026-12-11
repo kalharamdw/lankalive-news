@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ලංකා ලයිව් - Lanka Live | ශ්‍රී ලංකාවේ ප්‍රමුඛතම ඩිජිටල් පුවත් ජාලය</title>
+  <meta name="description" content="ශ්‍රී ලංකාවේ සහ ලෝකයේ උණුසුම් පුවත්, දේශපාලනය, ආර්ථිකය, ක්‍රීඩා සහ විනෝදාස්වාද තොරතුරු විශ්වාසනීයව වාර්තා කරන ප්‍රමුඛතම ඩිජිටල් පුවත් ජාලය.">
+  <meta name="keywords" content="sri lanka news, breaking news, lankalive, lanka live, lankalive.lk, sinhala news, colombo stock exchange, cricket, political news">
+  <meta name="robots" content="index, follow">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="Lanka Live">
+  <meta property="og:title" content="Lanka Live - Sri Lanka's Premier Digital News Network">
+  <meta property="og:description" content="ශ්‍රී ලංකාවේ සහ ලෝකයේ උණුසුම් පුවත් සජීවීව සහ විශ්වාසනීයව වාර්තා කරන ප්‍රමුඛතම ඩිජිටල් පුවත් ජාලය.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lankalive.lk/">
+  <meta property="og:image" content="/assets/logos/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lanka Live - Sri Lanka Breaking News">
+  <meta name="twitter:description" content="ශ්‍රී ලංකාවේ සහ ලෝකයේ උණුසුම් පුවත් සජීවීව සහ විශ්වාසනීයව.">
+  <meta name="twitter:image" content="/assets/logos/logo.png">
+
+  <!-- Canonical link -->
+  <link rel="canonical" href="https://lankalive.lk/" />
+
+  <!-- Google Fonts: Inter, Merriweather, Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/src/css/style.css">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "Lanka Live",
+    "url": "https://lankalive.lk/",
+    "logo": "https://lankalive.lk/assets/logos/logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "No 9/2, Dudley Senanayaka Mawatha, Borella",
+      "addressLocality": "Colombo",
+      "addressCountry": "LK"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+94-11-268-9441",
+      "contactType": "editorial",
+      "email": "hello@lankalive.lk"
+    }
+  }
+  </script>
+</head>
+<body data-lang="si">
+
+  <!-- =========================================================================
+       MOBILE APP HEADER & SLIDE-OUT DRAWER (Active on <= 768px Screens)
+       ========================================================================= -->
+  <header class="mobile-app-header" id="mobile-app-header">
+    <div class="mobile-header-inner">
+      <!-- Left: Mobile Menu Toggle -->
+      <button type="button" class="mobile-drawer-toggle-btn" id="mobile-drawer-toggle-btn" aria-label="Open Navigation Menu" title="මෙනුව (Menu)">
+        <span class="hamburger-box">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </span>
+      </button>
+
+      <!-- Center: Official Lanka Live Logo -->
+      <a href="#" class="mobile-brand-logo-link" id="mobile-brand-logo-link" aria-label="Lanka Live Home" title="මුල් පිටුවට / ඉහළට යන්න">
+        <img src="/assets/logos/logo-light.png" alt="Lanka Live" class="mobile-brand-logo">
+      </a>
+
+      <!-- Right: Search & Mobile News Alerts -->
+      <div class="mobile-header-actions">
+        <button type="button" class="mobile-tool-btn mobile-search-toggle-btn" id="mobile-search-toggle-btn" aria-label="Search" title="පුවත් සොයන්න">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="mobile-svg-icon">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="mobile-tool-btn mobile-bell-btn" id="mobile-bell-alerts-btn" aria-label="News Alerts" title="දුරකථනයට පුවත් ලබාගන්න">
+          <span class="bell-icon">🔔</span>
+          <span class="alerts-pulse-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Search Input Field -->
+    <div class="mobile-dropdown-search-wrap" id="mobile-dropdown-search-wrap">
+      <div class="mobile-search-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mobile-search-inner-icon">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="mobile-search-input" placeholder="පුවත්, දේශපාලනය, ක්‍රීඩා සොයන්න..." autocomplete="off">
+        <button type="button" class="mobile-search-clear-btn" id="mobile-search-clear-btn" aria-label="Clear Search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Overlay & Slide-out Menu Panel -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation Drawer">
+    <div class="drawer-header">
+      <a href="#" class="drawer-brand-link" id="drawer-brand-link" title="මුල් පිටුවට / ඉහළට යන්න">
+        <span class="drawer-logo-badge">
+          <img src="/assets/logos/logo-light.png" alt="Lanka Live Logo" class="drawer-logo">
+        </span>
+      </a>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close Menu">✕</button>
+    </div>
+
+    <div class="drawer-live-meta">
+      <div class="drawer-date" id="drawer-live-clock">2026 නොවැම්බර් 11, බදාදා</div>
+      <div class="drawer-edition-badge">
+        <span class="beacon-dot"></span> 24/7 සජීවී | ජාතික සංස්කරණය
+      </div>
+      <div class="drawer-weather-chip" id="drawer-weather-indicator">
+        <span class="drawer-weather-icon">⛅</span>
+        <span class="drawer-weather-text" id="drawer-weather-text-val">සජීවී කාලගුණය ලබාගනිමින්...</span>
+      </div>
+    </div>
+
+    <div class="drawer-cta-wrap">
+      <button type="button" class="drawer-alerts-cta-btn" id="drawer-open-alerts-btn">
+        <span class="bell-emoji">🔔</span>
+        <span>ඔබගේ දුරකථනයටම උණුසුම් පුවත් ලබාගන්න</span>
+      </button>
+    </div>
+
+    <div class="drawer-nav-section">
+      <div class="drawer-section-title">පුවත් අංශ (Categories)</div>
+      <ul class="drawer-nav-list" id="drawer-nav-menu">
+        <li>
+          <a href="#" class="drawer-nav-link active" data-category="All">
+            <span class="drawer-link-icon">🏠</span>
+            <span class="drawer-link-text">Home</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="News Highlights">
+            <span class="drawer-link-icon">🔥</span>
+            <span class="drawer-link-text">News Highlights</span>
+            <span class="drawer-live-pill"><span class="beacon-dot"></span> LIVE</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Political News">
+            <span class="drawer-link-icon">🏛️</span>
+            <span class="drawer-link-text">Political News</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Foreign News">
+            <span class="drawer-link-icon">🌍</span>
+            <span class="drawer-link-text">Foreign News</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Sports Live">
+            <span class="drawer-link-icon">🏏</span>
+            <span class="drawer-link-text">Sports Live</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Business Live">
+            <span class="drawer-link-icon">💼</span>
+            <span class="drawer-link-text">Business Live</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Gossip Live">
+            <span class="drawer-link-icon">✨</span>
+            <span class="drawer-link-text">Gossip Live</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="drawer-nav-link" data-category="Entertainment">
+            <span class="drawer-link-icon">🎭</span>
+            <span class="drawer-link-text">Entertainment</span>
+            <span class="drawer-link-arrow">›</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="drawer-market-summary">
+      <div class="drawer-section-title">සජීවී වෙළඳපොළ (Live Markets)</div>
+      <div class="drawer-market-grid">
+        <div class="drawer-market-chip" id="drawer-chip-cse">
+          <span class="chip-name">CSE ASPI</span>
+          <span class="chip-val">12,840.5 <span class="market-up">+0.82%</span></span>
+        </div>
+        <div class="drawer-market-chip" id="drawer-chip-usdlkr">
+          <span class="chip-name">USD/LKR</span>
+          <span class="chip-val">332.25 <span class="market-up">LIVE</span></span>
+        </div>
+        <div class="drawer-market-chip" id="drawer-chip-brent">
+          <span class="chip-name">Brent Crude</span>
+          <span class="chip-val">$74.20 <span class="market-up">+1.1%</span></span>
+        </div>
+        <div class="drawer-market-chip" id="drawer-chip-gold">
+          <span class="chip-name">Gold (24K)</span>
+          <span class="chip-val">Rs 215,000 <span class="market-up">▲</span></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 1. TOP FINANCIAL & UTILITY TAPE (Bloomberg Style - Sticky at top: 0) -->
+  <div class="top-finance-bar" id="top-finance-bar">
+    <!-- Atmospheric Weather Effects Layer (Raindrops, Sunbeams, etc.) -->
+    <div class="bar-weather-fx" id="finance-weather-fx" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="finance-bar-inner">
+        <!-- Scrolled Brand Logo (Left): Smoothly revealed when user scrolls down -->
+        <div class="finance-scrolled-brand" id="finance-scrolled-brand" title="මුල් පිටුවට / ඉහළට යන්න (Click to go to Top)">
+          <a href="#" aria-label="Lanka Live Home" class="finance-logo-link" id="finance-logo-link">
+            <span class="finance-logo-badge">
+              <img src="/assets/logos/logo-light.png" alt="Lanka Live Logo" class="finance-scrolled-logo">
+            </span>
+          </a>
+        </div>
+
+        <div class="market-ticker-wrap">
+          <div class="market-pulse-indicator">
+            <span class="pulse-beacon"></span>
+            <span class="pulse-text"><span class="txt-full">සජීවී වෙළඳපොළ</span><span class="txt-short">සජීවී</span></span>
+          </div>
+          <div class="market-chip" id="chip-cse">
+            <strong><span class="txt-full">CSE ASPI:</span><span class="txt-short">CSE:</span></strong> <span class="val">12,840.5</span> <span class="market-up">▲ +0.82%</span>
+          </div>
+          <div class="market-chip" id="chip-usdlkr">
+            <strong>USD/LKR:</strong> <span class="rate-val">332.25</span> <span class="market-up">▲ LIVE</span>
+          </div>
+          <div class="market-chip" id="chip-brent">
+            <strong><span class="txt-full">Brent Crude:</span><span class="txt-short">Brent:</span></strong> <span class="val">$74.20</span> <span class="market-up">▲ +1.1%</span>
+          </div>
+          <div class="market-chip" id="chip-gold">
+            <strong><span class="txt-full">Gold (24K):</span><span class="txt-short">Gold:</span></strong> <span class="val">Rs 333,000</span> <span class="market-up">▲</span>
+          </div>
+        </div>
+
+        <div class="finance-right">
+          <!-- Real-Time Weather Auto-Detected by Location Chip (Click to Sync Location / Refresh) -->
+          <div class="weather-chip" id="weather-indicator" role="button" tabindex="0" title="සජීවී කාලගුණය (ස්ථානය අනුව ස්වයංක්‍රීයව යාවත්කාලීන වේ / Click to Sync Location)">
+            <span class="weather-icon">⛅</span>
+            <span class="weather-text" id="weather-text-val">කොළඹ: 26°C</span>
+          </div>
+
+          <!-- Mobile News Alerts Button (Header CTA) -->
+          <button type="button" class="mobile-alerts-header-btn" id="open-mobile-alerts-btn" title="ඔබගේ දුරකථනයටම උණුසුම් පුවත් ලබාගන්න">
+            <span class="alerts-bell-icon">🔔</span>
+            <span class="alerts-btn-text"><span class="txt-full">දුරකථනයට පුවත්</span><span class="txt-short">පුවත්</span></span>
+            <span class="alerts-pulse-dot"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. LUXURY EDITORIAL MASTHEAD (Daily Star Editorial Architecture & Amber Brand Theme) -->
+  <header class="site-masthead" id="site-masthead">
+    <!-- Atmospheric Weather Effects Layer (Raindrops, Sunbeams, etc.) -->
+    <div class="bar-weather-fx" id="masthead-weather-fx" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="masthead-inner">
+        <!-- Left: Sinhala Date -->
+        <div class="masthead-left">
+          <div class="masthead-date-display" id="masthead-date-display">2026 නොවැම්බර් 11, බදාදා</div>
+        </div>
+
+        <!-- Center: Official Grand Lanka Live Logo -->
+        <div class="masthead-center">
+          <a href="#" aria-label="Lanka Live Home" id="masthead-logo-link" class="masthead-logo-link" title="මුල් පිටුවට / ඉහළට යන්න (Click to go to Top)">
+            <span class="masthead-logo-badge">
+              <img src="/assets/logos/logo-light.png" alt="Lanka Live Logo" class="masthead-logo">
+            </span>
+          </a>
+        </div>
+
+        <!-- Right: Social Channels & Search -->
+        <div class="masthead-right">
+          <div class="masthead-social-group">
+            <a href="https://facebook.com/lankalive" target="_blank" rel="noopener noreferrer" class="masthead-social-link" title="Facebook" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://twitter.com/lankalive" target="_blank" rel="noopener noreferrer" class="masthead-social-link" title="Twitter / X" aria-label="Twitter / X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://youtube.com/@LankaLivelk" target="_blank" rel="noopener noreferrer" class="masthead-social-link" title="YouTube" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://instagram.com/lankalive" target="_blank" rel="noopener noreferrer" class="masthead-social-link" title="Instagram" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+          </div>
+
+          <!-- Instant Search Button & Dropdown Wrap -->
+          <div class="masthead-search-wrap">
+            <button type="button" class="masthead-search-btn" id="masthead-search-btn" aria-label="Search" title="පුවත් සොයන්න">
+              <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <circle cx="11" cy="11" r="7.5" stroke-width="2.2"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2.2" stroke-linecap="round"></line>
+              </svg>
+            </button>
+            <div class="masthead-search-dropdown" id="masthead-search-dropdown">
+              <input type="text" id="search-input" placeholder="පුවත්, දේශපාලනය, ක්‍රීඩා සොයන්න..." autocomplete="off">
+              <button type="button" class="masthead-search-clear-btn" id="masthead-search-clear-btn" aria-label="Clear Search">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. PRIMARY STICKY NAVIGATION (Sticky below masthead) -->
+  <nav class="site-nav" id="site-nav" aria-label="Category Navigation">
+    <div class="container nav-container">
+      <ul class="nav-menu" id="primary-nav-menu">
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link active" data-category="All" data-i18n="home">Home</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="News Highlights">
+            <span data-i18n="categories.News Highlights">News Highlights</span>
+            <span class="nav-live-pill"><span class="beacon-dot"></span> LIVE</span>
+          </a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Political News">Political News</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Foreign News">Foreign News</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Sports Live">Sports Live</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Business Live">Business Live</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Gossip Live">Gossip Live</a>
+        </li>
+        <li class="nav-menu-item">
+          <a href="#" class="nav-menu-link" data-category="Entertainment">Entertainment</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 5. HOMEPAGE VIEW (CURATED EDITORIAL SHELVES) -->
+  <div class="homepage-view">
+    <!-- LIVE BREAKING FLASH ALERT BAR (Shown automatically when any article is marked Breaking News) -->
+    <div id="live-breaking-flash-strip" class="live-breaking-flash-wrap" style="display: none;"></div>
+
+    <!-- MAJOR BREAKING NEWS TOP HERO SHOWCASE (Shown ONLY when a Major Breaking Event is Active) -->
+    <div id="major-breaking-top-hero" class="major-breaking-hero-wrap" style="display: none;">
+      <!-- Populated dynamically by renderMajorBreakingHero() -->
+    </div>
+
+    <!-- SECTION 1: CINEMATIC HERO SHOWCASE (Daily Star Inspired Exact Recreation) -->
+    <section class="cinematic-hero-section" id="cinematic-hero-section">
+      <div class="container hero-container">
+        <div class="cinematic-hero-grid">
+          <!-- Left: Big Cinematic Main Stage with Downward Scroll Parallax -->
+          <div class="cinematic-hero-stage" id="cinematic-hero-stage">
+            <!-- Dynamic hero story injected by JS -->
+          </div>
+
+          <!-- Right: Low-Opacity Frosted Glass TOP STORIES Panel -->
+          <aside class="top-stories-glass-panel" id="top-stories-glass-panel">
+            <div class="top-stories-header">
+              <div class="top-stories-header-left">
+                <span class="gold-accent-pill"></span>
+                <h3 class="top-stories-title">TOP STORIES</h3>
+              </div>
+              <span class="top-stories-live-tag">● LIVE FEED</span>
+            </div>
+            <div class="top-stories-list" id="top-stories-list">
+              <!-- Low-opacity story rows injected by JS -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MUST READ SECTION (Daily Star Exact Recreation) -->
+    <section class="must-read-section" id="must-read-section">
+      <div class="container">
+        <div class="must-read-header">
+          <div class="must-read-title-wrap">
+            <span class="must-read-accent-bar"></span>
+            <h3 class="must-read-title">MUST READ</h3>
+            <span class="must-read-subtitle">අනිවාර්යයෙන් කියවිය යුතු විශේෂාංග සහ විග්‍රහ</span>
+          </div>
+          <span class="must-read-badge">EDITORIAL PICK</span>
+        </div>
+
+        <div class="must-read-grid">
+          <!-- Col 1: Portrait Poster Card (Make America Think Again style) -->
+          <div class="must-read-col-portrait" id="must-read-portrait">
+            <!-- Dynamic portrait card injected by JS -->
+          </div>
+
+          <!-- Col 2: Editorial Feature Card -->
+          <div class="must-read-col-editorial" id="must-read-editorial">
+            <!-- Dynamic editorial card injected by JS -->
+          </div>
+
+          <!-- Col 3: Tabbed News Card (Popular | New | Trendy) -->
+          <div class="must-read-col-tabbed">
+            <div class="must-read-tabs-bar">
+              <button type="button" class="must-tab-btn active" data-tab="popular">Popular</button>
+              <button type="button" class="must-tab-btn" data-tab="new">New</button>
+              <button type="button" class="must-tab-btn" data-tab="trendy">Trendy</button>
+            </div>
+            <div class="must-read-tab-items" id="must-read-tab-items">
+              <!-- Dynamic compact list injected by JS based on active tab -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: LANKA LIVE VIDEO BROADCAST / YOUTUBE SECTION -->
+    <section class="video-broadcast-section" id="video-broadcast-section">
+      <div class="container">
+        <!-- Section Header Bar -->
+        <div class="video-section-header">
+          <div class="video-header-left">
+            <div class="video-header-badge-row">
+              <span class="video-live-pill">
+                <span class="live-pulse-dot"></span> LIVE VIDEO DESK
+              </span>
+              <span class="video-channel-sub-tag">LANKA LIVE OFFICIAL</span>
+            </div>
+            <h3 class="video-section-title">
+              <span class="youtube-play-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </span>
+              <span>ලංකා ලයිව් වීඩියෝ විකාශය</span>
+            </h3>
+            <p class="video-section-subtitle">
+              ශ්‍රී ලංකාවේ සහ ලෝකයේ උණුසුම් සිදුවීම් පිළිබඳ විශේෂ වීඩියෝ වාර්තා, විමර්ශන සහ සාකච්ඡා එකතුව
+            </p>
+          </div>
+
+          <div class="video-header-actions">
+            <!-- Category Filter Tabs -->
+            <div class="video-category-tabs" id="video-cat-filter-tabs">
+              <button class="v-tab active" data-vcat="All">සියල්ල</button>
+              <button class="v-tab" data-vcat="දේශපාලන">දේශපාලන</button>
+              <button class="v-tab" data-vcat="විශේෂ විමර්ශන">විමර්ශන</button>
+              <button class="v-tab" data-vcat="ආර්ථික">ආර්ථික</button>
+              <button class="v-tab" data-vcat="පුවත්">පුවත්</button>
+            </div>
+            <!-- Official Channel Subscribe Button -->
+            <a href="https://www.youtube.com/@LankaLivelk" target="_blank" rel="noopener noreferrer" class="youtube-channel-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube වෙත එක්වන්න →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cinema Broadcast Showcase (Full-width Theater + Interactive Playlist Queue) -->
+        <div class="video-theater-layout">
+          <!-- Main Cinema Player Column (Left / 68%) -->
+          <div class="video-cinema-stage">
+            <div class="video-player-container">
+              <iframe
+                id="youtube-embed-player"
+                src="https://www.youtube.com/embed/22lL59CAiLw?rel=0&enablejsapi=1"
+                title="අපි කොන්දේසි විරහිතව නාමල්ව ආරක්ෂා කරනවා"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- Active Video Details Bar -->
+            <div class="video-meta-bar">
+              <div class="video-title-wrap">
+                <div class="video-meta-pills-row">
+                  <span class="video-badge-now">
+                    <span class="v-eq-bar bar1"></span>
+                    <span class="v-eq-bar bar2"></span>
+                    <span class="v-eq-bar bar3"></span>
+                    <span>දැන් ධාවනය වේ</span>
+                  </span>
+                  <span class="v-meta-tag" id="video-active-cat">දේශපාලන</span>
+                  <span class="v-meta-pill" id="video-active-duration">⏱️ 03:45</span>
+                  <span class="v-meta-pill" id="video-active-date">📅 2026 නොවැම්බර් 8</span>
+                </div>
+                <h4 class="video-active-title" id="video-active-title">
+                  අපි කොන්දේසි විරහිතව නාමල්ව ආරක්ෂා කරනවා
+                </h4>
+              </div>
+
+              <div class="video-actions-wrap">
+                <a href="https://www.youtube.com/watch?v=22lL59CAiLw" target="_blank" rel="noopener noreferrer" class="watch-on-yt-btn" id="watch-on-yt-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube හි නරඹන්න</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <button type="button" class="video-share-btn" id="v-share-whatsapp-btn" title="WhatsApp මගින් බෙදාගන්න">
+                  <span>WhatsApp</span>
+                </button>
+                <button type="button" class="video-share-btn" id="v-copy-link-btn" title="ලින්ක් එක පිටපත් කරන්න">
+                  <span id="v-copy-btn-text">📋 Copy Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playlist Queue Column (Right / 32%) -->
+          <div class="video-playlist-column">
+            <div class="video-playlist-header">
+              <div class="v-queue-title-wrap">
+                <span class="v-queue-icon">▶</span>
+                <span class="v-queue-heading">විශේෂ වීඩියෝ පෙළගැස්ම</span>
+              </div>
+              <span class="v-queue-count" id="v-playlist-counter">8 වාර්තා</span>
+            </div>
+
+            <div class="video-playlist-scroll" id="video-playlist-container">
+              <!-- Dynamically populated from main.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: POLITICS & POWER (Distinctive Dark-Slate Theme) -->
+    <section class="politics-shelf-wrap">
+      <div class="container">
+        <div class="shelf-header-dark">
+          <div>
+            <h3 class="shelf-title-dark">
+              <span class="gold-dot"></span>
+              <span data-i18n="politicsSection">දේශපාලන කරළිය</span>
+            </h3>
+            <div class="shelf-subtitle-dark" data-i18n="politicsSubtitle">
+              පාර්ලිමේන්තුව, පක්ෂ දේශපාලනය සහ රාජ්‍ය තීන්දු තීරණ
+            </div>
+          </div>
+          <button class="filter-pill-btn" onclick="window.lankaLive.setCategory('Political News')" style="background: rgba(255,255,255,0.1); color: #ffffff;" data-i18n="viewAllPolitics">
+            සියලු දේශපාලන පුවත් →
+          </button>
+        </div>
+
+        <div class="politics-grid-4" id="politics-shelf-grid">
+          <!-- 4 political cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+
+
+    
+
+    <!-- SECTION 3: BUSINESS & ECONOMY (Financial Times Layout) -->
+    <section class="business-shelf-wrap">
+      <div class="container">
+        <div class="section-head-bar">
+          <div>
+            <h3 class="section-head-title">
+              <span class="section-bar-pill"></span>
+              <span data-i18n="businessSection">ව්‍යාපාරික හා මූල්‍ය විග්‍රහය</span>
+            </h3>
+            <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 4px;" data-i18n="businessSubtitle">
+              කොළඹ කොටස් වෙළඳපොළ, ආර්ථික දර්ශක සහ විදේශ සංචිත
+            </p>
+          </div>
+          <button class="filter-pill-btn" onclick="window.lankaLive.setCategory('Business Live')" data-i18n="viewAllBusiness">
+            තවත් ව්‍යාපාරික පුවත් →
+          </button>
+        </div>
+
+        <div class="business-grid-layout" id="business-shelf-grid">
+          <!-- 3 Business stories rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+
+
+    
+
+    <!-- SECTION 4 & 5: DUAL SHELVES (Sports Arena & Culture/Entertainment) -->
+    <section class="container dual-shelf-wrap">
+      <!-- Sports Arena Column -->
+      <div class="shelf-col-block">
+        <div class="section-head-bar">
+          <h3 class="section-head-title">
+            <span class="section-bar-pill"></span>
+            <span data-i18n="sportsSection">ක්‍රීඩා පිටිය</span>
+          </h3>
+          <button class="filter-pill-btn" onclick="window.lankaLive.setCategory('Sports Live')" data-i18n="moreSports">ක්‍රීඩා පුවත් →</button>
+        </div>
+        <div class="standard-news-list" id="sports-shelf-list">
+          <!-- Dynamic sports list -->
+        </div>
+      </div>
+
+      <!-- Entertainment & Culture Column -->
+      <div class="shelf-col-block">
+        <div class="section-head-bar">
+          <h3 class="section-head-title">
+            <span class="section-bar-pill"></span>
+            <span data-i18n="entertainmentSection">කලා ලෝකය හා විනෝදාස්වාදය</span>
+          </h3>
+          <button class="filter-pill-btn" onclick="window.lankaLive.setCategory('Entertainment')" data-i18n="moreEntertainment">කලා පුවත් →</button>
+        </div>
+        <div class="standard-news-list" id="culture-shelf-list">
+          <!-- Dynamic entertainment list -->
+        </div>
+      </div>
+    </section>
+
+
+
+    
+
+    <!-- SECTION 6: COMPLETE ARCHIVE & TOPIC EXPLORER (Balanced 3-Column Grid) -->
+    <section class="archive-explorer-section" id="archive-section">
+      <div class="container">
+        <div class="section-head-bar">
+          <div>
+            <h3 class="section-head-title">
+              <span class="section-bar-pill"></span>
+              <span data-i18n="allArticlesSection">සියලු පුවත් සංරක්ෂිතය</span>
+            </h3>
+            <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 4px;" data-i18n="allArticlesSubtitle">
+              ප්‍රවෘත්ති කාණ්ඩ අනුව ගවේෂණය කරන්න
+            </p>
+          </div>
+          <span class="edition-badge" id="archive-count-indicator">46 Articles</span>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="filter-pills-bar">
+          <button class="filter-pill-btn active" data-category="All">All</button>
+          <button class="filter-pill-btn" data-category="News Highlights">News Highlights</button>
+          <button class="filter-pill-btn" data-category="Political News">Political News</button>
+          <button class="filter-pill-btn" data-category="Foreign News">Foreign News</button>
+          <button class="filter-pill-btn" data-category="Sports Live">Sports Live</button>
+          <button class="filter-pill-btn" data-category="Business Live">Business Live</button>
+          <button class="filter-pill-btn" data-category="Gossip Live">Gossip Live</button>
+          <button class="filter-pill-btn" data-category="Entertainment">Entertainment</button>
+        </div>
+
+        <!-- Balanced 3-Column Archive Grid -->
+        <div class="archive-cards-grid" id="archive-cards-grid">
+          <!-- All cards rendered dynamically -->
+        </div>
+
+        <!-- Load More Bar for Infinite Exploration of All Articles -->
+        <div id="archive-load-more-wrap" style="text-align: center; margin: 36px 0 12px;"></div>
+      </div>
+    </section>
+
+
+
+    
+  </div>
+
+  <!-- 6. FULL ARTICLE DETAIL VIEW (PAGE / ROUTE) -->
+  <section class="article-reader-view" id="article-reader-container">
+    <!-- Rendered dynamically by JS -->
+  </section>
+
+  <!-- 7. BOTTOM TV-BROADCAST NEWS TICKER (Mandatory & Perfectly Cushioned) -->
+  <aside class="bottom-news-ticker-bar" id="bottom-ticker-bar" aria-label="Live Breaking News Ticker">
+    <div class="ticker-title-badge">
+      <span class="beacon-dot"></span>
+      <span id="ticker-title-badge-text">BREAKING NEWS</span>
+    </div>
+
+    <div class="ticker-slider-frame">
+      <div class="ticker-rail" id="ticker-rail">
+        <!-- Continuous scrolling headlines injected by JS -->
+      </div>
+    </div>
+
+    <div class="ticker-actions-tray">
+      <!-- Play/Pause Toggle -->
+      <button class="ticker-btn" id="ticker-toggle-btn" title="Pause / Play Ticker" aria-label="Toggle Ticker Animation">
+        <span id="ticker-play-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"/>
+            <rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Minimize / Expand Toggle -->
+      <button class="ticker-btn" id="ticker-minimize-btn" title="Minimize / Expand Ticker" aria-label="Minimize Ticker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 8. FOOTER (MODERN, HIGH-IMPACT, BALANCED 4-COLUMN DESIGN WITH SOCIAL HUB & NEWSLETTER) -->
+  <footer class="site-footer">
+    <div class="footer-top-accent-line"></div>
+    <div class="container">
+      
+      <!-- Top Row: Newsletter & Breaking Push Alerts Banner -->
+      <div class="footer-newsletter-banner">
+        <div class="footer-newsletter-info">
+          <div class="footer-newsletter-badge">
+            <span class="live-pulse-beacon"></span>
+            <span>සජීවී පුවත් දැනුම්දීම් • Live Alerts</span>
+          </div>
+          <h3 class="footer-newsletter-title">නවතම උණුසුම් පුවත් ක්ෂණිකව ඔබගේ විද්‍යුත් තැපෑලට ලබාගන්න</h3>
+          <p class="footer-newsletter-desc">ශ්‍රී ලංකාවේ සහ ලොව වටා වැදගත්ම සිදුවීම්, විශේෂ විමර්ශනාත්මක වාර්තා සහ ආර්ථික දර්ශක නොමිලේ ඔබ වෙත ගෙන එයි.</p>
+        </div>
+        <form class="footer-newsletter-form" id="footer-newsletter-form" onsubmit="window.lankaLive && window.lankaLive.handleNewsletterSubmit(event); return false;">
+          <div class="footer-input-shell">
+            <svg class="footer-input-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <input type="email" id="footer-newsletter-email" class="footer-newsletter-input" placeholder="ඔබගේ විද්‍යුත් තැපෑල (Your Email Address)..." required>
+          </div>
+          <button type="submit" class="footer-newsletter-btn">
+            <span>දායක වන්න</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Main 3-Column Balanced Grid -->
+      <div class="footer-main-grid">
+        <!-- Col 1: Brand Identity & Social Hub -->
+        <div class="footer-col footer-col-about">
+          <div class="footer-brand-box">
+            <a href="/" class="footer-brand-logo-badge" title="Lanka Live Home" aria-label="Lanka Live Home">
+              <img src="/assets/logos/logo-light.png" alt="Lanka Live Logo" class="footer-brand-logo-img">
+            </a>
+            <span class="footer-brand-tagline">ශ්‍රී ලංකාවේ ප්‍රමුඛතම ඩිජිටල් පුවත් ජාලය</span>
+          </div>
+
+          <p class="footer-desc-text" data-i18n="aboutDesc">
+            දේශීය හා ගෝලීය වශයෙන් උණුසුම් පුවත් සඳහා ශ්‍රී ලංකාවේ හොඳම තොරතුරු මූලාශ්‍රය. ශ්‍රී ලංකාවේ දේශපාලනය, ක්‍රීඩා, ව්‍යාපාර සහ විනෝදාස්වාදය පිළිබඳ වඩාත්ම විශ්වාසදායක සහ යාවත්කාලීන පුවත් මූලාශ්‍රය වන ලංකා ලයිව්, අපක්ෂපාතී සහ පරිපූර්ණ ඩිජිටල් පුවත් ජාලයකි.
+          </p>
+
+          <!-- Social Media Hub -->
+          <div class="footer-social-wrapper">
+            <span class="footer-social-title">සමාජ මාධ්‍ය ඔස්සේ අප හා එක්වන්න:</span>
+            <div class="footer-social-bar">
+              <a href="https://www.facebook.com/Lankalivealerts/" target="_blank" rel="noopener noreferrer" class="f-social-btn f-btn-facebook" title="Facebook">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <a href="https://www.youtube.com/@LankaLivelk" target="_blank" rel="noopener noreferrer" class="f-social-btn f-btn-youtube" title="YouTube">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/lankalivelk/" target="_blank" rel="noopener noreferrer" class="f-social-btn f-btn-instagram" title="Instagram">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="https://whatsapp.com/channel/0029Varemwp5Ejy2kCweaj2q" target="_blank" rel="noopener noreferrer" class="f-social-btn f-btn-whatsapp" title="WhatsApp Channel">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="f-social-btn f-btn-x" title="X (Twitter)">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Official Media Verification Tag -->
+          <div class="footer-verified-pill">
+            <span class="f-verified-icon">✓</span>
+            <span class="f-verified-text">ශ්‍රී ලංකා රජයේ ලියාපදිංචි මාධ්‍ය ජාලයකි (Official Reg. News Media)</span>
+          </div>
+        </div>
+
+        <!-- Col 2: News Sections -->
+        <div class="footer-col">
+          <div class="footer-col-header">
+            <span class="footer-header-accent"></span>
+            <h4 class="footer-head-title" data-i18n="allCategories">ප්‍රධාන පුවත් අංශ</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('News Highlights'); return false;" data-footer-cat="News Highlights">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">News Highlights</span>
+                <span class="f-cat-tag">Highlights</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Political News'); return false;" data-footer-cat="Political News">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Political News</span>
+                <span class="f-cat-tag">Political</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Foreign News'); return false;" data-footer-cat="Foreign News">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Foreign News</span>
+                <span class="f-cat-tag">Foreign</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Sports Live'); return false;" data-footer-cat="Sports Live">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Sports Live</span>
+                <span class="f-cat-tag">Sports</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Business Live'); return false;" data-footer-cat="Business Live">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Business Live</span>
+                <span class="f-cat-tag">Business</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Gossip Live'); return false;" data-footer-cat="Gossip Live">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Gossip Live</span>
+                <span class="f-cat-tag">Gossip</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" onclick="window.lankaLive && window.lankaLive.setCategory('Entertainment'); return false;" data-footer-cat="Entertainment">
+                <span class="f-link-bullet"></span>
+                <span class="f-cat-title">Entertainment</span>
+                <span class="f-cat-tag">Entertainment</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Official Contact Information & Newsroom -->
+        <div class="footer-col footer-col-contact">
+          <div class="footer-col-header">
+            <span class="footer-header-accent"></span>
+            <h4 class="footer-head-title" data-i18n="contactInfoTitle">ප්‍රධාන කාර්යාලය හා විමසීම්</h4>
+          </div>
+
+          <!-- 24/7 Newsroom Live Card -->
+          <div class="footer-newsroom-badge">
+            <span class="f-newsroom-beacon"></span>
+            <div class="f-newsroom-text">
+              <span class="f-newsroom-lead">24/7 පුවත් කාමරය සක්‍රීයයි</span>
+              <span class="f-newsroom-sub">අඛණ්ඩ සත්‍යාපිත පුවත් වාර්තාකරණය</span>
+            </div>
+          </div>
+
+          <!-- Contact Details Card -->
+          <div class="footer-contact-card">
+            <div class="footer-contact-item">
+              <div class="f-contact-icon-box">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div class="f-contact-details">
+                <span class="f-contact-meta">ලිපිනය (Head Office):</span>
+                <span class="f-contact-value" data-i18n="addressVal">නො. 9/2, ඩඩ්ලි සේනානායක මාවත, බොරැල්ල, කොළඹ, ශ්‍රී ලංකාව</span>
+              </div>
+            </div>
+
+            <div class="footer-contact-item">
+              <div class="f-contact-icon-box">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div class="f-contact-details">
+                <span class="f-contact-meta">හදිසි පුවත් අංශය (Hotline):</span>
+                <a href="tel:+94112689441" class="f-contact-link" data-i18n="phoneVal">+94 11 268 9441</a>
+              </div>
+            </div>
+
+            <div class="footer-contact-item">
+              <div class="f-contact-icon-box">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div class="f-contact-details">
+                <span class="f-contact-meta">කර්තෘ මණ්ඩලය (Editorial):</span>
+                <a href="mailto:hello@lankalive.lk" class="f-contact-link" data-i18n="emailVal">hello@lankalive.lk</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Strip -->
+      <div class="footer-closing-bar">
+        <div class="footer-closing-left">
+          <div data-i18n="rightsReserved" class="footer-copyright-line">
+            © 2026 ලංකා ලයිව් (Lanka Live Media Network). සියලුම හිමිකම් ඇවිරිණි<span id="secret-admin-trigger" class="secret-admin-dot" title="">.</span>
+          </div>
+          <div class="footer-bottom-nav">
+            <a href="#" onclick="alert('රහස්‍යතා ප්‍රතිපත්තිය: පරිශීලක පෞද්ගලිකත්වය සම්පූර්ණයෙන්ම සුරක්ෂිත කෙරේ.'); return false;">රහස්‍යතා ප්‍රතිපත්තිය</a>
+            <span class="f-sep">•</span>
+            <a href="#" onclick="alert('භාවිත නියමයන්: ලංකා ලයිව් මාධ්‍ය ජාලයේ සියලුම ප්‍රකාශන හිමිකම් නීත්‍යානුකූලව සුරක්ෂිතයි.'); return false;">භාවිත නියමයන්</a>
+            <span class="f-sep">•</span>
+            <a href="#" onclick="alert('ආචාරධර්ම: ස්වාධීන, අපක්ෂපාතී සහ නිවැරදි තොරතුරු සැපයීම.'); return false;">ආචාරධර්ම සංග්‍රහය</a>
+            <span class="f-sep">•</span>
+            <a href="#" onclick="alert('දැන්වීම් පළකිරීම සඳහා විමසන්න: ads@lankalive.lk | +94 11 268 9441'); return false;">දැන්වීම් පළකිරීම</a>
+          </div>
+        </div>
+
+        <button class="back-top-capsule" id="back-to-top" title="ඉහළට යන්න">
+          <span class="back-top-icon">↑</span>
+          <span class="back-top-text" data-i18n="backToTop">ඉහළට යන්න</span>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MOBILE NEWS ALERTS / SUBSCRIBER MODAL -->
+  <div id="mobile-alerts-modal" class="alerts-modal-overlay" style="display: none;" aria-hidden="true">
+    <div class="alerts-modal-backdrop" id="alerts-modal-backdrop"></div>
+    <div class="alerts-modal-card" role="dialog" aria-modal="true" aria-labelledby="alerts-modal-title">
+      <!-- Modal Close Button -->
+      <button type="button" class="alerts-modal-close" id="alerts-modal-close" aria-label="වසන්න">✕</button>
+
+      <!-- Modal Header -->
+      <div class="alerts-modal-header">
+        <div class="alerts-modal-icon-badge">
+          <div class="alerts-icon-glow"></div>
+          <svg class="alerts-luxury-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/>
+            <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/>
+          </svg>
+        </div>
+        <div class="alerts-luxury-kicker">LANKA LIVE REAL-TIME DISPATCH</div>
+        <h3 class="alerts-modal-title" id="alerts-modal-title">දුරකථනයටම උණුසුම් පුවත්</h3>
+        <p class="alerts-modal-subtitle">ලංකා ලයිව් නවතම සහ විශේෂ පුවත් පළ වූ සැණින් ඔබගේ දුරකථනයටම නොමිලේ ලබාගන්න.</p>
+      </div>
+
+      <!-- Option 1: Instant Phone Push Notification (1-Click) -->
+      <div class="alerts-push-option-card">
+        <div class="alerts-push-info">
+          <div class="alerts-push-badge">⚡ 1-Click Instant Alerts</div>
+          <div class="alerts-push-title">සජීවී Phone Push Notifications</div>
+          <p class="alerts-push-desc">කිසිදු යෙදුමක් (App) ස්ථාපනය කිරීමකින් තොරව දුරකථන තිරය මතටම Instant Alert එකක් ලබාගන්න.</p>
+        </div>
+        <button type="button" class="alerts-enable-push-btn" id="alerts-enable-push-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="alerts-push-btn-text">සජීවී Notifications සක්‍රිය කරන්න</span>
+        </button>
+        <div class="alerts-push-status" id="alerts-push-status-msg"></div>
+      </div>
+
+      <div class="alerts-modal-divider">
+        <span>හෝ (OR)</span>
+      </div>
+
+      <!-- Option 2: WhatsApp / SMS Subscription Form -->
+      <form class="alerts-subscriber-form" id="alerts-subscriber-form">
+        <div class="alerts-form-title">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>WhatsApp / SMS මගින් පුවත් ලබාගන්න</span>
+        </div>
+
+        <div class="alerts-form-group">
+          <label for="sub-phone" class="alerts-form-label">ඔබගේ දුරකථන අංකය (WhatsApp/SMS) *</label>
+          <div class="alerts-input-phone-wrap">
+            <span class="phone-flag-prefix">🇱🇰 +94</span>
+            <input type="tel" id="sub-phone" class="alerts-input" placeholder="07x xxxxxxx" required autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="alerts-form-group">
+          <label for="sub-name" class="alerts-form-label">ඔබගේ නම (විකල්ප)</label>
+          <input type="text" id="sub-name" class="alerts-input" placeholder="ඔබගේ නම මෙහි සටහන් කරන්න">
+        </div>
+
+        <div class="alerts-form-group">
+          <label class="alerts-form-label">ඔබ කැමති පුවත් කාණ්ඩ තෝරන්න:</label>
+          <div class="alerts-category-pills">
+            <label class="cat-pill-label">
+              <input type="checkbox" name="sub-cat" value="All" checked>
+              <span>සියලු උණුසුම් පුවත්</span>
+            </label>
+            <label class="cat-pill-label">
+              <input type="checkbox" name="sub-cat" value="Political News" checked>
+              <span>දේශපාලන</span>
+            </label>
+            <label class="cat-pill-label">
+              <input type="checkbox" name="sub-cat" value="Sports Live" checked>
+              <span>ක්‍රීඩා</span>
+            </label>
+            <label class="cat-pill-label">
+              <input type="checkbox" name="sub-cat" value="Business Live" checked>
+              <span>ව්‍යාපාරික</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="alerts-submit-btn" id="sub-submit-btn">
+          <span>ලියාපදිංචි වන්න (Subscribe)</span>
+          <span class="submit-arrow">→</span>
+        </button>
+      </form>
+
+      <!-- Success Screen State -->
+      <div class="alerts-success-view" id="alerts-success-view" style="display: none;">
+        <div class="alerts-success-icon">🎉</div>
+        <h4 class="alerts-success-title">සාර්ථකව ලියාපදිංචි විය!</h4>
+        <p class="alerts-success-desc">ලංකා ලයිව් පුවත් සේවාව සමඟ සම්බන්ධ වීම ගැන ඔබට ස්තූතියි. නව පුවත් පළ වූ සැණින් ඔබගේ දුරකථනය වෙත දැනුම්දීම් ලැබෙනු ඇත.</p>
+        <button type="button" class="alerts-success-close-btn" id="alerts-success-close-btn">හරි (Done)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script Entrypoint -->
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
+
