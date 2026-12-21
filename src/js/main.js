@@ -71,6 +71,21 @@ class LankaLiveApp {
     this.init();
   }
 
+  formatPublishedDate(artOrDate) {
+    const raw = typeof artOrDate === 'string'
+      ? artOrDate
+      : (artOrDate?.date || artOrDate?.createdAt || '');
+    if (!raw) return '';
+
+    const str = String(raw).trim();
+    // Match YYYY-MM-DD HH:MM(:SS)? (Hours)?
+    const m = str.match(/(\d{4}-\d{2}-\d{2})(?:[T\s]+(\d{2}:\d{2}))?/);
+    if (m) {
+      return m[2] ? `${m[1]} • ${m[2]}` : m[1];
+    }
+    return str.replace(/\s*Hours?\s*$/i, '').trim();
+  }
+
   normalizeArticleImage(art) {
     if (!art || !art.imageUrl) return art;
     if (typeof art.imageUrl === 'string' && art.imageUrl.startsWith('/assets/images/articles/')) {
@@ -822,7 +837,7 @@ class LankaLiveApp {
             }
             <span class="hero-kicker-cat">${categoryLabel}</span>
             <span class="hero-kicker-sep">•</span>
-            <span class="hero-kicker-time">${isLeadBreaking ? 'සජීවී උණුසුම් පුවතක්' : 'පැයකට පෙර (1h Ago)'}</span>
+            <span class="hero-kicker-time">📅 ${this.formatPublishedDate(currentLead)}</span>
           </div>
 
           <h1 class="hero-headline" title="${currentLead.title[this.currentLang]}">
@@ -841,7 +856,8 @@ class LankaLiveApp {
                   <img src="${ms.imageUrl}" alt="${ms.title[this.currentLang]}" onerror="this.src='/assets/images/placeholder.jpg'">
                 </div>
                 <div class="mini-card-caption">
-                  ${ms.title[this.currentLang]}
+                  <div class="mini-card-title-text">${ms.title[this.currentLang]}</div>
+                  <div class="mini-card-date">📅 ${this.formatPublishedDate(ms)}</div>
                 </div>
               </div>
             `).join('')}
@@ -902,6 +918,7 @@ class LankaLiveApp {
           </div>
           <div class="top-story-headline-wrap">
             <h4 class="top-story-headline">${story.title[this.currentLang]}</h4>
+            <div class="top-story-date">📅 ${this.formatPublishedDate(story)}</div>
           </div>
           <div class="top-story-active-indicator"></div>
         </div>
@@ -1060,7 +1077,7 @@ class LankaLiveApp {
           <span class="portrait-badge">${t.categories[portraitStory.category] || portraitStory.category}</span>
           <h2 class="portrait-title">${portraitStory.title[this.currentLang]}</h2>
           <div class="portrait-meta-row">
-            <span>📅 ${portraitStory.date}</span>
+            <span>📅 ${this.formatPublishedDate(portraitStory)}</span>
             <span class="portrait-read-more">කියවන්න →</span>
           </div>
         </div>
@@ -1082,7 +1099,7 @@ class LankaLiveApp {
           <h3 class="editorial-card-title">${editorialStory.title[this.currentLang]}</h3>
           <p class="editorial-card-excerpt">${editorialStory.summary[this.currentLang]}</p>
           <div class="editorial-footer-row">
-            <span>📅 ${editorialStory.date}</span>
+            <span>📅 ${this.formatPublishedDate(editorialStory)}</span>
             <span class="editorial-read-link">සම්පූර්ණ පුවත →</span>
           </div>
         </div>
@@ -1130,7 +1147,7 @@ class LankaLiveApp {
           <div class="compact-cat-time">
             <span class="compact-cat">${t.categories[art.category] || art.category}</span>
             <span class="compact-dot">•</span>
-            <span class="compact-time">පැය 1කට පෙර</span>
+            <span class="compact-time">📅 ${this.formatPublishedDate(art)}</span>
           </div>
           <h4 class="compact-row-title">${art.title[this.currentLang]}</h4>
         </div>
@@ -1299,7 +1316,7 @@ class LankaLiveApp {
         <div class="politics-card-body">
           <h4 class="politics-card-title">${item.title[this.currentLang]}</h4>
           <div class="politics-card-footer">
-            <span>📅 ${item.date}</span>
+            <span>📅 ${this.formatPublishedDate(item)}</span>
           </div>
         </div>
       </div>
@@ -1330,7 +1347,7 @@ class LankaLiveApp {
           <h4 class="business-feature-title">${item.title[this.currentLang]}</h4>
           <p class="business-feature-desc">${item.summary[this.currentLang]}</p>
           <div class="meta-flex-row">
-            <span>📅 ${item.date}</span>
+            <span>📅 ${this.formatPublishedDate(item)}</span>
           </div>
         </div>
       </div>
@@ -1358,7 +1375,7 @@ class LankaLiveApp {
         </div>
         <div class="standard-news-body">
           <h4 class="standard-news-title">${item.title[this.currentLang]}</h4>
-          <div class="standard-news-date">📅 ${item.date}</div>
+          <div class="standard-news-date">📅 ${this.formatPublishedDate(item)}</div>
         </div>
       </div>
     `).join('');
@@ -1378,7 +1395,7 @@ class LankaLiveApp {
         </div>
         <div class="standard-news-body">
           <h4 class="standard-news-title">${item.title[this.currentLang]}</h4>
-          <div class="standard-news-date">📅 ${item.date}</div>
+          <div class="standard-news-date">📅 ${this.formatPublishedDate(item)}</div>
         </div>
       </div>
     `).join('');
@@ -1498,7 +1515,7 @@ class LankaLiveApp {
           <h4 class="archive-card-title">${item.title[this.currentLang]}</h4>
           <p class="archive-card-desc">${item.summary[this.currentLang]}</p>
           <div class="archive-card-meta">
-            <span>📅 ${item.date}</span>
+            <span>📅 ${this.formatPublishedDate(item)}</span>
           </div>
         </div>
       </article>
@@ -1735,7 +1752,7 @@ class LankaLiveApp {
               <div class="reader-author-avatar">LL</div>
               <div>
                 <div class="reader-author-name">${t.authorName}</div>
-                <div class="reader-publish-date">📅 ${art.date}</div>
+                <div class="reader-publish-date">📅 ${this.formatPublishedDate(art)}</div>
               </div>
             </div>
 
@@ -1759,7 +1776,7 @@ class LankaLiveApp {
           <figure class="reader-hero-figure">
             <img src="${art.imageUrl}" alt="${titleText}" onerror="this.src='/assets/images/placeholder.jpg'">
             <figcaption class="reader-caption">
-              📷 Lanka Live Visual Journalism | පළ කළ දිනය: ${art.date}
+              📷 Lanka Live Visual Journalism | පළ කළ දිනය: ${this.formatPublishedDate(art)}
             </figcaption>
           </figure>
 
@@ -1818,7 +1835,7 @@ class LankaLiveApp {
                       <div class="reader-shelf-body">
                         <h4 class="reader-shelf-card-title">${itemTitle}</h4>
                         <div class="reader-shelf-meta">
-                          <span>📅 ${item.date}</span>
+                          <span>📅 ${this.formatPublishedDate(item)}</span>
                         </div>
                       </div>
                     </div>
@@ -1848,7 +1865,7 @@ class LankaLiveApp {
                     <div class="reader-shelf-body">
                       <h4 class="reader-shelf-card-title">${itemTitle}</h4>
                       <div class="reader-shelf-meta">
-                        <span>📅 ${item.date}</span>
+                        <span>📅 ${this.formatPublishedDate(item)}</span>
                       </div>
                     </div>
                   </div>
@@ -1878,7 +1895,7 @@ class LankaLiveApp {
                     <div class="reader-shelf-body">
                       <h4 class="reader-shelf-card-title">${itemTitle}</h4>
                       <div class="reader-shelf-meta">
-                        <span>📅 ${item.date}</span>
+                        <span>📅 ${this.formatPublishedDate(item)}</span>
                       </div>
                     </div>
                   </div>
