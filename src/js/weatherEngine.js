@@ -44,8 +44,9 @@ export class RealisticWeatherEngine {
 
   initCanvases() {
     const targets = [
-      { id: 'finance-weather-canvas', parentId: 'finance-weather-fx', isTopBar: true },
-      { id: 'masthead-weather-canvas', parentId: 'masthead-weather-fx', isTopBar: false }
+      { id: 'finance-weather-canvas', parentId: 'finance-weather-fx', isTopBar: true, isMobile: false },
+      { id: 'masthead-weather-canvas', parentId: 'masthead-weather-fx', isTopBar: false, isMobile: false },
+      { id: 'mobile-weather-canvas', parentId: 'mobile-weather-fx', isTopBar: true, isMobile: true }
     ];
 
     let addedAny = false;
@@ -71,6 +72,7 @@ export class RealisticWeatherEngine {
         canvas,
         ctx,
         isTopBar: t.isTopBar,
+        isMobile: Boolean(t.isMobile),
         width: 0,
         height: 0,
         dpr: 1,
@@ -90,28 +92,31 @@ export class RealisticWeatherEngine {
     }
   }
 
-  resizeAll() {
+  resizeItem(item) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const parent = item.canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const w = Math.max(rect.width || window.innerWidth, 320);
+    const h = Math.max(rect.height || (item.isMobile ? 54 : (item.isTopBar ? 38 : 80)), 20);
 
-    this.canvases.forEach(item => {
-      const rect = item.canvas.parentElement.getBoundingClientRect();
-      const w = Math.max(rect.width || window.innerWidth, 320);
-      const h = Math.max(rect.height || (item.isTopBar ? 38 : 80), 20);
+    item.dpr = dpr;
+    item.width = w;
+    item.height = h;
 
-      item.dpr = dpr;
-      item.width = w;
-      item.height = h;
+    item.canvas.width = Math.round(w * dpr);
+    item.canvas.height = Math.round(h * dpr);
+    item.canvas.style.width = `${w}px`;
+    item.canvas.style.height = `${h}px`;
 
-      item.canvas.width = Math.round(w * dpr);
-      item.canvas.height = Math.round(h * dpr);
-      item.canvas.style.width = `${w}px`;
-      item.canvas.style.height = `${h}px`;
+    item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Re-seed particles for new dimensions
+    this.seedParticlesForItem(item);
+  }
 
-      // Re-seed particles for new dimensions
-      this.seedParticlesForItem(item);
-    });
+  resizeAll() {
+    this.canvases.forEach(item => this.resizeItem(item));
   }
 
   seedParticlesForItem(item) {
@@ -267,7 +272,7 @@ export class RealisticWeatherEngine {
   }
 
   setMode(mode, isDay = true, timeOfDay = 'day') {
-    if (this.canvases.length < 2) {
+    if (this.canvases.length < 3) {
       this.initCanvases();
     }
     this.currentMode = mode;
@@ -276,6 +281,7 @@ export class RealisticWeatherEngine {
     this.thunderActive = false;
     this.thunderBolt = null;
     this.thunderTimer = 2.5 + Math.random() * 3;
+    this.resizeAll();
 
     if (!this.isRunning && mode !== 'disabled') {
       this.start();
@@ -361,8 +367,15 @@ export class RealisticWeatherEngine {
       this.updateMeteor(dt);
     }
 
-    // Render Each Canvas
+    // Render Each Visible Canvas (auto-resizes seamlessly on desktop <-> mobile switches)
     this.canvases.forEach(item => {
+      const parent = item.canvas?.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      if (Math.abs(rect.width - item.width) > 4 || Math.abs(rect.height - item.height) > 4) {
+        this.resizeItem(item);
+      }
       this.renderCanvas(item, dt);
     });
 
@@ -660,7 +673,7 @@ export class RealisticWeatherEngine {
     const t = this.solarTime;
 
     // Celestial Sun Placement (centered in unobstructed open sky gap, never covering social icons)
-    const sunX = isTopBar ? Math.round(width * 0.76) : this.getMastheadSunX(width);
+    const sunX = item.isMobile ? Math.round(width * 0.19) : (isTopBar ? Math.round(width * 0.76) : this.getMastheadSunX(width));
     const sunY = Math.round(height * 0.5);
     const sunRadius = isTopBar ? 7.5 : 15;
     const rayInner = isTopBar ? 9.5 : 18;
@@ -971,7 +984,7 @@ export class RealisticWeatherEngine {
     ctx.fillRect(0, 0, width, height);
 
     // B. Glowing Lunar Crescent in open gap (never overlapping logo or social icons)
-    const moonX = isTopBar ? Math.round(width * 0.76) : this.getMastheadSunX(width);
+    const moonX = item.isMobile ? Math.round(width * 0.19) : (isTopBar ? Math.round(width * 0.76) : this.getMastheadSunX(width));
     const moonY = Math.round(height * 0.5);
     const moonR = isTopBar ? 6.5 : 13;
 

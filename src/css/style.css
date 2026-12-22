@@ -485,7 +485,9 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .site-masthead.weather-theme-sun,
-.site-masthead.is-day-time.weather-theme-sun {
+.site-masthead.is-day-time.weather-theme-sun,
+.mobile-app-header.weather-theme-sun,
+.mobile-app-header.is-day-time.weather-theme-sun {
   background: linear-gradient(180deg, #0e2a4a 0%, #153e6c 35%, #1d528d 70%, #2566ab 100%) !important;
   border-bottom: 2px solid rgba(251, 191, 36, 0.6) !important;
   box-shadow: 0 4px 20px rgba(14, 42, 74, 0.4), inset 0 -2px 6px rgba(251, 191, 36, 0.25);
@@ -500,7 +502,9 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .site-masthead.weather-theme-rain,
-.site-masthead.is-day-time.weather-theme-rain {
+.site-masthead.is-day-time.weather-theme-rain,
+.mobile-app-header.weather-theme-rain,
+.mobile-app-header.is-day-time.weather-theme-rain {
   background: linear-gradient(180deg, #112237 0%, #1a3353 50%, #152943 100%) !important;
   border-bottom: 1px solid rgba(56, 189, 248, 0.3) !important;
   box-shadow: 0 4px 18px rgba(17, 34, 55, 0.45);
@@ -514,7 +518,9 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .site-masthead.weather-theme-thunder,
-.site-masthead.is-day-time.weather-theme-thunder {
+.site-masthead.is-day-time.weather-theme-thunder,
+.mobile-app-header.weather-theme-thunder,
+.mobile-app-header.is-day-time.weather-theme-thunder {
   background: linear-gradient(180deg, #151830 0%, #20254b 60%, #151830 100%) !important;
   border-bottom: 1px solid rgba(165, 180, 252, 0.35) !important;
 }
@@ -527,7 +533,9 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .site-masthead.weather-theme-cloudy,
-.site-masthead.is-day-time.weather-theme-cloudy {
+.site-masthead.is-day-time.weather-theme-cloudy,
+.mobile-app-header.weather-theme-cloudy,
+.mobile-app-header.is-day-time.weather-theme-cloudy {
   background: linear-gradient(180deg, #132235 0%, #1f3552 60%, #17283e 100%) !important;
   border-bottom: 1px solid rgba(203, 213, 225, 0.25) !important;
 }
@@ -540,7 +548,9 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .site-masthead.weather-theme-windy,
-.site-masthead.is-day-time.weather-theme-windy {
+.site-masthead.is-day-time.weather-theme-windy,
+.mobile-app-header.weather-theme-windy,
+.mobile-app-header.is-day-time.weather-theme-windy {
   background: linear-gradient(180deg, #0b262f 0%, #14404e 50%, #0c2832 100%) !important;
   border-bottom: 1px solid rgba(45, 212, 191, 0.3) !important;
 }
@@ -558,7 +568,10 @@ body.is-scrolled .finance-scrolled-brand {
 
 .site-masthead.is-night-time.weather-theme-sun,
 .site-masthead.weather-theme-night,
-.site-masthead.is-night-time.weather-theme-night {
+.site-masthead.is-night-time.weather-theme-night,
+.mobile-app-header.is-night-time.weather-theme-sun,
+.mobile-app-header.weather-theme-night,
+.mobile-app-header.is-night-time.weather-theme-night {
   background: linear-gradient(180deg, #040816 0%, #08112e 60%, #04091a 100%) !important;
   border-bottom: 1px solid rgba(253, 224, 71, 0.22) !important;
 }
@@ -569,7 +582,8 @@ body.is-scrolled .finance-scrolled-brand {
   border-bottom: 1px solid rgba(56, 189, 248, 0.22) !important;
 }
 
-.site-masthead.is-night-time.weather-theme-rain {
+.site-masthead.is-night-time.weather-theme-rain,
+.mobile-app-header.is-night-time.weather-theme-rain {
   background: linear-gradient(180deg, #050b1a 0%, #0a1835 60%, #050d20 100%) !important;
   border-bottom: 1px solid rgba(56, 189, 248, 0.18) !important;
 }
@@ -580,7 +594,8 @@ body.is-scrolled .finance-scrolled-brand {
   border-bottom: 1px solid rgba(147, 197, 253, 0.3) !important;
 }
 
-.site-masthead.is-night-time.weather-theme-thunder {
+.site-masthead.is-night-time.weather-theme-thunder,
+.mobile-app-header.is-night-time.weather-theme-thunder {
   background: linear-gradient(180deg, #070918 0%, #101538 60%, #070918 100%) !important;
   border-bottom: 1px solid rgba(147, 197, 253, 0.25) !important;
 }
@@ -591,7 +606,8 @@ body.is-scrolled .finance-scrolled-brand {
   border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
 }
 
-.site-masthead.is-night-time.weather-theme-cloudy {
+.site-masthead.is-night-time.weather-theme-cloudy,
+.mobile-app-header.is-night-time.weather-theme-cloudy {
   background: linear-gradient(180deg, #060a14 0%, #0f1726 60%, #060a14 100%) !important;
   border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;
 }
@@ -602,7 +618,8 @@ body.is-scrolled .finance-scrolled-brand {
   border-bottom: 1px solid rgba(45, 212, 191, 0.22) !important;
 }
 
-.site-masthead.is-night-time.weather-theme-windy {
+.site-masthead.is-night-time.weather-theme-windy,
+.mobile-app-header.is-night-time.weather-theme-windy {
   background: linear-gradient(180deg, #041016 0%, #09202a 60%, #041016 100%) !important;
   border-bottom: 1px solid rgba(45, 212, 191, 0.18) !important;
 }
@@ -4891,12 +4908,25 @@ body.is-scrolled .finance-scrolled-brand {
   }
 
   .mobile-header-inner {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 54px;
     padding: 0 12px;
     gap: 8px;
+  }
+
+  .mobile-app-header .bar-weather-fx {
+    height: 54px;
+    bottom: auto;
+    z-index: 1;
+  }
+
+  .mobile-dropdown-search-wrap {
+    position: relative;
+    z-index: 3;
   }
 
   /* Hamburger Menu Button */
@@ -7058,8 +7088,9 @@ body {
   }
 
   .mobile-app-header {
-    background: #0b0c10 !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: #0b0c10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.6s ease, border-color 0.6s ease;
   }
 
   .mobile-brand-logo {
@@ -7076,6 +7107,12 @@ body {
 
   .mobile-svg-icon {
     stroke: #ffffff !important;
+  }
+
+  .mobile-search-toggle-btn {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    backdrop-filter: blur(6px);
   }
 
   .mobile-nav-drawer {

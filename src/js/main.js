@@ -2565,6 +2565,7 @@ class LankaLiveApp {
   applyBarWeatherEffects(type, isDay = null) {
     const topBar = document.getElementById('top-finance-bar');
     const masthead = document.getElementById('site-masthead');
+    const mobileHeader = document.getElementById('mobile-app-header');
     const indicator = document.getElementById('weather-indicator');
 
     const themes = [
@@ -2586,7 +2587,7 @@ class LankaLiveApp {
     const effectiveTimeOfDay = !effectiveIsDay ? 'night' : (slTime.isDawn ? 'dawn' : (slTime.isDusk ? 'dusk' : 'day'));
 
     // Update bar theme classes for subtle background ambience and day/night sky gradients
-    [topBar, masthead].forEach(el => {
+    [topBar, masthead, mobileHeader].forEach(el => {
       if (!el) return;
       themes.forEach(t => el.classList.remove(t));
       el.classList.remove('is-day-time', 'is-night-time');
