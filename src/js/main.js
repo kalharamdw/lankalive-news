@@ -56,7 +56,7 @@ class LankaLiveApp {
     this.tickerMinimized = false;
     this.archivePage = 1;
     this.itemsPerPage = 24;
-    this.activeVideoId = this.videos[0]?.id || '22lL59CAiLw';
+    this.activeVideoId = this.videos[0]?.id || 'AeH2wN12wfY';
     this.heroIndex = 0;
     this.heroRotatorTimer = null;
     this.mustReadTab = 'popular';
@@ -226,7 +226,8 @@ class LankaLiveApp {
       firebaseService.fetchFirestoreVideos().then(fVideos => {
         if (fVideos && fVideos.length > 0) {
           this.videos = fVideos;
-          this.renderVideoPlaylist();
+          this.activeVideoId = this.videos[0]?.id || this.activeVideoId;
+          this.renderVideoSection();
         }
       }).catch(() => {});
 
@@ -507,12 +508,14 @@ class LankaLiveApp {
   updateClock() {
     const clockEl = document.getElementById('live-clock');
     const mastheadDateEl = document.getElementById('masthead-date-display');
+    const mobileDateEl = document.getElementById('mobile-date-display');
     const financeClockEl = document.getElementById('finance-scrolled-date');
     const drawerClockEl = document.getElementById('drawer-live-clock');
     const now = new Date();
     const formatted = this.formatSinhalaDate(now);
     if (clockEl) clockEl.textContent = formatted;
     if (mastheadDateEl) mastheadDateEl.textContent = formatted;
+    if (mobileDateEl) mobileDateEl.textContent = formatted;
     if (financeClockEl) financeClockEl.textContent = formatted;
     if (drawerClockEl) drawerClockEl.textContent = formatted;
   }
@@ -1181,8 +1184,8 @@ class LankaLiveApp {
 
     if (!playlistContainer || !playerIframe) return;
 
-    if (!this.activeVideoId) {
-      this.activeVideoId = this.videos[0]?.id || '22lL59CAiLw';
+    if (!this.activeVideoId || !this.videos.some(v => v.id === this.activeVideoId)) {
+      this.activeVideoId = this.videos[0]?.id || 'AeH2wN12wfY';
     }
 
     if (!this.activeVideoCategory) {
@@ -1198,9 +1201,13 @@ class LankaLiveApp {
       counterEl.textContent = `${filteredVideos.length} වාර්තා`;
     }
 
-    // Update active video metadata
+    // Update active video metadata & ensure main iframe always shows the active/newest video
     const activeVideo = this.videos.find(v => v.id === this.activeVideoId) || this.videos[0];
     if (activeVideo) {
+      if (playerIframe && !playerIframe.src.includes(activeVideo.id)) {
+        playerIframe.src = `https://www.youtube.com/embed/${activeVideo.id}?rel=0&enablejsapi=1`;
+        playerIframe.title = activeVideo.title || 'Lanka Live Video';
+      }
       if (activeTitleEl) activeTitleEl.textContent = activeVideo.title;
       if (activeCatEl) activeCatEl.textContent = activeVideo.category || 'පුවත්';
       if (activeDurationEl) activeDurationEl.textContent = `⏱️ ${activeVideo.duration || '03:30'}`;
@@ -1299,6 +1306,10 @@ class LankaLiveApp {
         window.open(shareUrl, '_blank');
       });
     }
+  }
+
+  renderVideoPlaylist() {
+    this.renderVideoSection();
   }
 
   renderPoliticsShelf() {
@@ -2245,6 +2256,14 @@ class LankaLiveApp {
         }
       });
     }
+
+    const mobileWeatherIndicator = document.getElementById('mobile-weather-indicator');
+    if (mobileWeatherIndicator) {
+      mobileWeatherIndicator.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.requestUserLocationAndWeather(true);
+      });
+    }
   }
 
   // Request browser geolocation or retrieve stored location to fetch hyper-local real-time weather
@@ -2252,10 +2271,14 @@ class LankaLiveApp {
     const weatherIndicator = document.getElementById('weather-indicator');
     const weatherTextEl = document.getElementById('weather-text-val');
 
-    if (isUserAction && weatherIndicator) {
-      weatherIndicator.classList.add('locating-pulse');
+    if (isUserAction) {
+      if (weatherIndicator) weatherIndicator.classList.add('locating-pulse');
       if (weatherTextEl) {
         weatherTextEl.innerHTML = '<span class="weather-city-temp">📍 පිහිටීම සොයමින්...</span>';
+      }
+      const mobileWeatherTextEl = document.getElementById('mobile-weather-text-val');
+      if (mobileWeatherTextEl) {
+        mobileWeatherTextEl.innerHTML = '<strong>📍 පිහිටීම සොයමින්...</strong>';
       }
     }
 
@@ -2657,6 +2680,8 @@ class LankaLiveApp {
     const weatherIndicator = document.getElementById('weather-indicator');
     const drawerWeatherText = document.getElementById('drawer-weather-text-val');
     const drawerWeatherIcon = document.querySelector('.drawer-weather-icon');
+    const mobileWeatherText = document.getElementById('mobile-weather-text-val');
+    const mobileWeatherIcon = document.getElementById('mobile-weather-icon');
     const weatherIconEl = weatherIndicator ? weatherIndicator.querySelector('.weather-icon') : null;
 
     // Sri Lanka real-time clock check (Asia/Colombo UTC+5:30)
@@ -2748,11 +2773,13 @@ class LankaLiveApp {
           // Apply animated vector icon
           if (weatherIconEl) this.renderAnimatedWeatherIcon(weatherIconEl, effectiveMode, effectiveIsDay);
           if (drawerWeatherIcon) this.renderAnimatedWeatherIcon(drawerWeatherIcon, effectiveMode, effectiveIsDay);
+          if (mobileWeatherIcon) this.renderAnimatedWeatherIcon(mobileWeatherIcon, effectiveMode, effectiveIsDay);
 
           // Apply bar atmospheric effects (Rain, Sun, Thunder, Clouds, Wind, Night)
           this.applyBarWeatherEffects(effectiveMode, effectiveIsDay);
 
           if (drawerWeatherText) drawerWeatherText.textContent = `${displayName}: ${temp}°C • ${condition.text}`;
+          if (mobileWeatherText) mobileWeatherText.innerHTML = `<strong>${displayName}: ${temp}°C</strong> <span class="m-w-cond">• ${condition.text}</span>`;
           return;
         }
       }
@@ -2772,6 +2799,8 @@ class LankaLiveApp {
     }
     if (weatherIconEl) this.renderAnimatedWeatherIcon(weatherIconEl, fallbackCondition.type, effectiveIsDay);
     if (drawerWeatherIcon) this.renderAnimatedWeatherIcon(drawerWeatherIcon, fallbackCondition.type, effectiveIsDay);
+    if (mobileWeatherIcon) this.renderAnimatedWeatherIcon(mobileWeatherIcon, fallbackCondition.type, effectiveIsDay);
+    if (mobileWeatherText) mobileWeatherText.innerHTML = `<strong>${displayName}: 27°C</strong> <span class="m-w-cond">• ${fallbackCondition.text}</span>`;
     this.applyBarWeatherEffects(fallbackCondition.type, effectiveIsDay);
   }
 
@@ -2792,6 +2821,10 @@ class LankaLiveApp {
             chipEl.classList.add('tick-flash');
             setTimeout(() => chipEl.classList.remove('tick-flash'), 1000);
           }
+
+          document.querySelectorAll('.m-chip-usdlkr').forEach(el => {
+            el.innerHTML = `<strong>USD/LKR:</strong> <span class="rate-val">${formattedRate}</span> <span class="market-up">▲ LIVE</span>`;
+          });
 
           const drawerChip = document.getElementById('drawer-chip-usdlkr');
           if (drawerChip) {
@@ -2830,6 +2863,10 @@ class LankaLiveApp {
             setTimeout(() => goldChip.classList.remove('tick-flash'), 1000);
           }
 
+          document.querySelectorAll('.m-chip-gold').forEach(el => {
+            el.innerHTML = `<strong>Gold (24K):</strong> <span class="val">${formattedPrice}</span> <span class="${badgeClass}">${arrow} ${formattedChange}</span>`;
+          });
+
           const drawerGoldChip = document.getElementById('drawer-chip-gold');
           if (drawerGoldChip) {
             const valEl = drawerGoldChip.querySelector('.chip-val');
@@ -2861,6 +2898,9 @@ class LankaLiveApp {
         cseEl.innerHTML = `<strong><span class="txt-full">CSE ASPI:</span><span class="txt-short">CSE:</span></strong> <span class="val">${this.currentAspi.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span> <span class="${badgeClass}">${arrow} ${pct}</span>`;
         cseEl.classList.add('tick-flash');
         setTimeout(() => cseEl.classList.remove('tick-flash'), 800);
+        document.querySelectorAll('.m-chip-cse').forEach(el => {
+          el.innerHTML = `<strong>CSE ASPI:</strong> <span class="val">${this.currentAspi.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span> <span class="${badgeClass}">${arrow} ${pct}</span>`;
+        });
       }
 
       // 2. Brent Crude
@@ -2872,6 +2912,9 @@ class LankaLiveApp {
         brentEl.innerHTML = `<strong><span class="txt-full">Brent Crude:</span><span class="txt-short">Brent:</span></strong> <span class="val">$${this.currentBrent.toFixed(2)}</span> <span class="market-up">▲ ${brentPct}</span>`;
         brentEl.classList.add('tick-flash');
         setTimeout(() => brentEl.classList.remove('tick-flash'), 800);
+        document.querySelectorAll('.m-chip-brent').forEach(el => {
+          el.innerHTML = `<strong>Brent Crude:</strong> <span class="val">$${this.currentBrent.toFixed(2)}</span> <span class="market-up">▲ ${brentPct}</span>`;
+        });
       }
     }, 12000);
   }

@@ -1487,20 +1487,22 @@ service cloud.firestore {
     const category = prompt('වීඩියෝ අංශය (උදා: දේශපාලන, විශේෂාංග, ආර්ථික):') || 'පුවත්';
 
     let videos = firebaseService.getLocalVideos() || [...(this.app.videos || [])];
+    const nowDate = this.app.formatSinhalaDate ? this.app.formatSinhalaDate(new Date()) : 'අද දින';
     videos.unshift({
       id: id,
       title: title,
       duration: 'Live',
-      date: 'අද දින',
+      date: nowDate,
       category: category,
       thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
     });
 
     await firebaseService.saveVideos(videos);
     this.app.videos = videos;
-    this.app.renderVideoPlaylist();
+    this.app.activeVideoId = id;
+    this.app.renderVideoSection();
     this.renderVideosTab();
-    this.showToast('✅ නව වීඩියෝව ධාවන ලැයිස්තුවට එක් කරන ලදී!', 'success');
+    this.showToast('✅ නව වීඩියෝව ධාවන ලැයිස්තුවට එක් කර ප්‍රධාන වීඩියෝව ලෙස සක්‍රිය කරන ලදී!', 'success');
   }
 
   async deleteVideo(index) {
@@ -1509,7 +1511,8 @@ service cloud.firestore {
     videos.splice(index, 1);
     await firebaseService.saveVideos(videos);
     this.app.videos = videos;
-    this.app.renderVideoPlaylist();
+    this.app.activeVideoId = videos[0]?.id || '';
+    this.app.renderVideoSection();
     this.renderVideosTab();
     this.showToast('🗑️ වීඩියෝව මකා දමන ලදී.', 'info');
   }

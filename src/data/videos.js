@@ -1,67 +1,67 @@
-// Lanka Live Featured YouTube Videos Database
+// Lanka Live Featured YouTube Videos Database (Newest First — Synced with @LankaLivelk)
 export const youtubeVideos = [
   {
-    id: "22lL59CAiLw",
-    title: "අපි කොන්දේසි විරහිතව නාමල්ව ආරක්ෂා කරනවා",
-    duration: "03:45",
-    date: "2026 නොවැම්බර් 8",
+    id: "AeH2wN12wfY",
+    title: "බූට් එකක් කෑවට පස්සේ අළුතෙන් යාළු වුණ කෙනාට බනිනවා... එයා එහෙම නෑ, එන ආණ්ඩුවත් එක්ක වැඩ කරනවා",
+    duration: "04:15",
+    date: "2026 දෙසැම්බර් 14",
     category: "දේශපාලන",
-    thumbnail: "https://i.ytimg.com/vi/22lL59CAiLw/hqdefault.jpg"
+    thumbnail: "https://i.ytimg.com/vi/AeH2wN12wfY/hqdefault.jpg"
   },
   {
-    id: "r_FtjhWeHG8",
-    title: "සලේ වැරැද්දක් කරලා නෑ මහ මොළකරු ඇති අල්ලගන්න",
-    duration: "04:32",
-    date: "2026 නොවැම්බර් 10",
-    category: "විශේෂ විමර්ශන",
-    thumbnail: "https://i.ytimg.com/vi/r_FtjhWeHG8/hqdefault.jpg"
-  },
-  {
-    id: "eAZA-ciuqQw",
-    title: "තියෙන ත්‍රස්තවාදී පනතට වඩා අන්ත පනතක් ගේන්න හදන්නේ",
-    duration: "04:12",
-    date: "2026 නොවැම්බර් 7",
-    category: "විශේෂාංග",
-    thumbnail: "https://i.ytimg.com/vi/eAZA-ciuqQw/hqdefault.jpg"
-  },
-  {
-    id: "N4t-5Ljl5yY",
-    title: "යෝෂිත රාජපක්ෂ අත්අඩංගුවට ගැනීමේ නියෝගය",
-    duration: "02:40",
-    date: "2026 නොවැම්බර් 9",
-    category: "උණුසුම් පුවත්",
-    thumbnail: "https://i.ytimg.com/vi/N4t-5Ljl5yY/hqdefault.jpg"
-  },
-  {
-    id: "jbWxUtwyPRM",
-    title: "ඩැමේජ් එක හරියටම කියන්න බැහැ.. බිලියන ගාණක් නම් වෙන්නේ නෑ",
-    duration: "02:50",
-    date: "2026 නොවැම්බර් 6",
+    id: "MC9riTylPeg",
+    title: "ඔයාලා ඩො.මි. 300ක් ගන්න ටෙන්ඩර් දැම්මා - එක සත පහක් ලැබුණේ නෑ",
+    duration: "03:48",
+    date: "2026 දෙසැම්බර් 12",
     category: "ආර්ථික",
-    thumbnail: "https://i.ytimg.com/vi/jbWxUtwyPRM/hqdefault.jpg"
+    thumbnail: "https://i.ytimg.com/vi/MC9riTylPeg/hqdefault.jpg"
   },
   {
-    id: "UvOL0nITgiw",
-    title: "කාවන්තිස්ස ඇතාට වරදක් වෙලා නම් ඒ වගකීම මම භාරගන්නවා",
-    duration: "05:15",
-    date: "2026 නොවැම්බර් 5",
-    category: "පුවත්",
-    thumbnail: "https://i.ytimg.com/vi/UvOL0nITgiw/hqdefault.jpg"
+    id: "kGODmauyeBU",
+    title: "11.50ට සජිත් දීපු ප්‍රශ්නය Reject කරපු නිසා වසන්තයි එක්ක පාර්ලිමේන්තුවේ දී ඇවිලෙයි",
+    duration: "04:22",
+    date: "2026 දෙසැම්බර් 11",
+    category: "දේශපාලන",
+    thumbnail: "https://i.ytimg.com/vi/kGODmauyeBU/hqdefault.jpg"
   },
   {
-    id: "dUJOtiWeymI",
-    title: "2021 පස්සේ HIV පාලනයෙන් අපෙන් ගිලිහුණා",
-    duration: "03:30",
-    date: "2026 නොවැම්බර් 4",
-    category: "සෞඛ්‍ය",
-    thumbnail: "https://i.ytimg.com/vi/dUJOtiWeymI/hqdefault.jpg"
+    id: "L1DxHfW1lcA",
+    title: "සිදුනොකළ යුතු බොහෝ දේ සිදුවී තියෙනවා, සිදුකළ යුතු බොහෝ දේ මඟහැරී තියෙනවා",
+    duration: "03:56",
+    date: "2026 දෙසැම්බර් 9",
+    category: "දේශපාලන",
+    thumbnail: "https://i.ytimg.com/vi/L1DxHfW1lcA/hqdefault.jpg"
   },
   {
-    id: "yT0kuU-qTJ4",
-    title: "රාජගිරියේ හදිසි ගින්න පිළිබඳ සම්පූර්ණ වාර්තාව",
-    duration: "01:55",
-    date: "2026 නොවැම්බර් 2",
-    category: "විශේෂ පුවත්",
-    thumbnail: "https://i.ytimg.com/vi/yT0kuU-qTJ4/hqdefault.jpg"
+    id: "5S2wRtt9Wmk",
+    title: "චාමර වැරදිනම් දඬුවම් දෙන්න නිදහස් කරන්න කියන්නේ නෑ නාමල්ට ඇපත් නැද්ද",
+    duration: "03:35",
+    date: "2026 නොවැම්බර් 21",
+    category: "විශේෂ විමර්ශන",
+    thumbnail: "https://i.ytimg.com/vi/5S2wRtt9Wmk/hqdefault.jpg"
+  },
+  {
+    id: "GT_LyIPqNBc",
+    title: "ඡන්දෙට කළින් කිව්වා අපිට දිනන්න බෑ කියලා..පස්සෙ කිව්වා කරන්න බෑ කියලා",
+    duration: "04:05",
+    date: "2026 නොවැම්බර් 20",
+    category: "දේශපාලන",
+    thumbnail: "https://i.ytimg.com/vi/GT_LyIPqNBc/hqdefault.jpg"
+  },
+  {
+    id: "oMUPwMyGcUk",
+    title: "දේශපාලනඥයන්ගේ වරප්‍රසාද කපනවා.. ජනතාවට ලබාදිය හැකි සියලු දේ දෙනවා",
+    duration: "03:40",
+    date: "2026 නොවැම්බර් 16",
+    category: "දේශපාලන",
+    thumbnail: "https://i.ytimg.com/vi/oMUPwMyGcUk/hqdefault.jpg"
+  },
+  {
+    id: "E6M3E6YLcug",
+    title: "වචන වලට වඩා වැඩ තමයි වටින්නේ, කියන්න නම් කාට වුණත් පුළුවන්",
+    duration: "03:28",
+    date: "2026 නොවැම්බර් 16",
+    category: "විශේෂාංග",
+    thumbnail: "https://i.ytimg.com/vi/E6M3E6YLcug/hqdefault.jpg"
   }
 ];

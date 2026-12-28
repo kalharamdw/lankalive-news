@@ -4811,15 +4811,41 @@ body.is-scrolled .finance-scrolled-brand {
   }
 }
 
-@media (max-width: 960px) {
-  #chip-brent {
-    display: none !important;
+@media (max-width: 1180px) {
+  .top-finance-bar .market-ticker-wrap {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, black calc(100% - 14px), transparent);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 14px), transparent);
+    padding-right: 12px;
   }
+  .top-finance-bar .market-ticker-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .top-finance-bar .finance-right {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .top-finance-bar .weather-chip {
+    display: inline-flex !important;
+    padding: 3px 8px !important;
+    font-size: 0.72rem !important;
+  }
+  .top-finance-bar .mobile-alerts-header-btn {
+    padding: 4px 9px !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+@media (max-width: 960px) {
   .market-pulse-indicator .pulse-text {
     display: none !important;
   }
   .market-pulse-indicator {
-    padding: 2px 5px !important;
+    padding: 2px 6px !important;
     margin-right: 0 !important;
   }
 }
@@ -4845,6 +4871,8 @@ body.is-scrolled .finance-scrolled-brand {
 /* ==========================================================================
    MOBILE APP HEADER & NAVIGATION DRAWER (Hidden on Desktop by default)
    ========================================================================== */
+.mobile-finance-strip,
+.mobile-meta-strip,
 .mobile-app-header,
 .mobile-nav-drawer,
 .mobile-drawer-overlay,
@@ -4853,10 +4881,6 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 @media (max-width: 900px) {
-  .weather-chip {
-    display: none !important;
-  }
-
   .dual-shelf-wrap {
     grid-template-columns: 1fr;
   }
@@ -4893,18 +4917,214 @@ body.is-scrolled .finance-scrolled-brand {
     display: none !important;
   }
 
-  /* 2. Show Mobile App Header */
+  /* 1.5 Mobile Live Finance Market Strip (Sticky top bar with all live market indicators) */
+  .mobile-finance-strip {
+    display: flex !important;
+    align-items: center;
+    height: 28px;
+    background: linear-gradient(90deg, #070d19 0%, #0d1c33 50%, #070d19 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+    z-index: 1065;
+  }
+
+  .mobile-finance-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+    height: 100%;
+    background: rgba(16, 185, 129, 0.14);
+    border-right: 1px solid rgba(52, 211, 153, 0.28);
+    color: #34d399;
+    font-size: 0.68rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  .mobile-finance-marquee {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 10px, black calc(100% - 10px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10px, black calc(100% - 10px), transparent);
+  }
+
+  .mobile-finance-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    padding-left: 10px;
+    animation: mobileMarketScroll 24s linear infinite;
+    will-change: transform;
+  }
+
+  .mobile-finance-strip:active .mobile-finance-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes mobileMarketScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .mobile-m-chip {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mobile-m-chip strong {
+    color: #fbbf24;
+    font-weight: 800;
+  }
+
+  .mobile-m-sep {
+    color: rgba(148, 163, 184, 0.45);
+    font-size: 0.65rem;
+  }
+
+  /* 1.6 Mobile Live Date, Social & Weather Meta Strip (Full untruncated info) */
+  .mobile-meta-strip {
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 12px 8px;
+    background: linear-gradient(180deg, #0d121d 0%, #090b10 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    z-index: 1055;
+  }
+
+  .mobile-meta-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobile-date-text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    font-family: var(--font-sinhala), var(--font-sans);
+    white-space: nowrap;
+  }
+
+  .mobile-social-mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-social-mini a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-social-mini a:active {
+    background: var(--color-amber);
+    color: #0b0c10;
+  }
+
+  .mobile-weather-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(22, 36, 58, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 10px;
+    padding: 6px 11px;
+    color: #f8fafc;
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-family: var(--font-sinhala), var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    text-align: left;
+  }
+
+  .mobile-weather-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .mobile-weather-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .mobile-weather-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-weather-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-weather-text strong {
+    color: #fde68a;
+    font-weight: 800;
+  }
+
+  .mobile-weather-text .m-w-cond {
+    color: #e2e8f0;
+    font-size: 0.72rem;
+  }
+
+  .mobile-weather-sync-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 2. Show Mobile App Header (Sticky right under the 28px live market ticker) */
   .mobile-app-header {
     display: block !important;
     position: sticky;
-    top: 0;
+    top: 28px;
     left: 0;
     width: 100%;
     z-index: 1060;
-    background: #ffffff;
-    border-top: 3px solid var(--color-crimson);
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    background: #0b0c10;
+    border-top: 2px solid var(--color-crimson);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
   }
 
   .mobile-header-inner {
@@ -4913,13 +5133,13 @@ body.is-scrolled .finance-scrolled-brand {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 54px;
-    padding: 0 12px;
-    gap: 8px;
+    height: 52px;
+    padding: 0 10px;
+    gap: 6px;
   }
 
   .mobile-app-header .bar-weather-fx {
-    height: 54px;
+    height: 52px;
     bottom: auto;
     z-index: 1;
   }
@@ -5014,25 +5234,38 @@ body.is-scrolled .finance-scrolled-brand {
   }
 
   .mobile-bell-btn {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    border: 1px solid rgba(220, 38, 38, 0.4);
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    width: auto !important;
+    height: 32px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    gap: 5px;
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45);
+    color: #ffffff !important;
   }
 
   .mobile-bell-btn .bell-icon {
-    font-size: 1rem;
+    font-size: 0.85rem;
     line-height: 1;
   }
 
+  .mobile-bell-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: var(--font-sinhala), var(--font-sans);
+    white-space: nowrap;
+  }
+
   .mobile-bell-btn .alerts-pulse-dot {
-    position: absolute;
-    top: 4px;
-    right: 4px;
+    position: static !important;
     width: 7px;
     height: 7px;
-    background: #22c55e;
-    border: 1.5px solid #ffffff;
+    background: #4ade80;
+    border: 1px solid #ffffff;
     border-radius: 50%;
+    flex-shrink: 0;
   }
 
   /* Mobile Dropdown Search Field */
@@ -5099,11 +5332,12 @@ body.is-scrolled .finance-scrolled-brand {
   /* 3. Sticky Category Navigation on Mobile */
   .site-nav {
     position: sticky !important;
-    top: 54px !important;
+    top: 80px !important;
     z-index: 1050 !important;
-    background: #ffffff;
-    border-bottom: 2px solid #0f172a;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    background: rgba(11, 13, 20, 0.96) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   }
 
   .site-nav .nav-container {
@@ -5111,8 +5345,8 @@ body.is-scrolled .finance-scrolled-brand {
   }
 
   .site-nav .nav-menu {
-    padding: 7px 8px !important;
-    gap: 6px !important;
+    padding: 8px 8px !important;
+    gap: 7px !important;
     overflow-x: auto !important;
     scrollbar-width: none !important;
     -webkit-overflow-scrolling: touch !important;
@@ -5122,20 +5356,21 @@ body.is-scrolled .finance-scrolled-brand {
 
   .site-nav .nav-menu-link {
     padding: 5px 13px !important;
-    font-size: 0.8125rem !important;
+    font-size: 0.8rem !important;
     border-radius: 9999px !important;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-    color: #334155;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #e2e8f0 !important;
     white-space: nowrap;
     transition: all 0.2s ease;
   }
 
   .site-nav .nav-menu-link.active {
-    background: var(--color-crimson) !important;
-    color: #ffffff !important;
-    border-color: var(--color-crimson) !important;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #0b0c10 !important;
+    font-weight: 800 !important;
+    border-color: #fbbf24 !important;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
   }
 
   /* 4. Slide-Out Mobile Navigation Drawer */
@@ -7050,11 +7285,28 @@ body {
   }
 
   .hero-editorial-banner {
-    padding: 10px 14px;
+    padding: 12px 14px;
+  }
+
+  .editorial-banner-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .editorial-banner-left {
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .editorial-banner-title {
     font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .editorial-banner-action {
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
 
   .top-stories-glass-panel {
