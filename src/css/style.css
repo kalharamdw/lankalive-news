@@ -4132,7 +4132,28 @@ body.is-scrolled .finance-scrolled-brand {
 }
 
 .bottom-news-ticker-bar.minimized {
-  transform: translateY(calc(var(--ticker-height) - 10px));
+  transform: translateY(100%);
+  overflow: visible;
+}
+
+.bottom-news-ticker-bar.minimized .ticker-actions-tray {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 10px);
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: rgba(11, 13, 20, 0.94);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.bottom-news-ticker-bar.minimized #ticker-toggle-btn {
+  display: none;
+}
+
+.bottom-news-ticker-bar.minimized #ticker-minimize-btn svg {
+  transform: rotate(180deg);
 }
 
 .ticker-title-badge {
@@ -4153,24 +4174,34 @@ body.is-scrolled .finance-scrolled-brand {
 
 .ticker-slider-frame {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   position: relative;
   height: 100%;
   display: flex;
   align-items: center;
+  mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent);
 }
 
 .ticker-rail {
-  display: flex;
+  display: inline-flex;
+  width: max-content;
+  flex-shrink: 0;
   align-items: center;
   white-space: nowrap;
   will-change: transform;
   animation: ticker-pan 65s linear infinite;
 }
 
-.bottom-news-ticker-bar:hover .ticker-rail,
+@media (hover: hover) and (pointer: fine) {
+  .bottom-news-ticker-bar:hover .ticker-rail {
+    animation-play-state: paused;
+  }
+}
+
 .ticker-rail.paused {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 @keyframes ticker-pan {
@@ -4892,14 +4923,24 @@ body.is-scrolled .finance-scrolled-brand {
   }
 
   .footer-newsletter-banner {
-    padding: 24px;
+    padding: 22px 20px;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 18px;
+    margin: 18px 0 36px 0;
+  }
+
+  .footer-newsletter-info {
+    flex: none;
+    width: 100%;
+    min-width: 0;
   }
 
   .footer-newsletter-form {
+    flex: none;
     width: 100%;
-    min-width: unset;
+    min-width: 0;
+    gap: 10px;
   }
 
   .reader-shelf-grid-4 {
@@ -5338,6 +5379,88 @@ body.is-scrolled .finance-scrolled-brand {
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Mobile Optimized Bottom Breaking Ticker */
+  .bottom-news-ticker-bar {
+    height: 38px;
+  }
+
+  .ticker-title-badge {
+    padding: 0 9px;
+    font-size: 0.68rem;
+    gap: 5px;
+    letter-spacing: 0.3px;
+    background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+    color: #ffffff;
+  }
+
+  .ticker-title-badge .beacon-dot {
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+  }
+
+  .ticker-link-item {
+    padding: 0 16px;
+    font-size: 0.8rem;
+  }
+
+  .ticker-bullet {
+    margin-right: 8px;
+  }
+
+  .ticker-actions-tray {
+    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .ticker-btn {
+    padding: 6px;
+    min-width: 28px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mobile Optimized Footer Newsletter Card */
+  .footer-newsletter-banner {
+    padding: 20px 16px;
+    gap: 16px;
+    border-radius: 14px;
+  }
+
+  .footer-newsletter-title {
+    font-size: 1.08rem;
+    line-height: 1.4;
+  }
+
+  .footer-newsletter-desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .footer-newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .footer-input-shell {
+    width: 100%;
+  }
+
+  .footer-newsletter-input {
+    padding: 12px 14px 12px 40px;
+    font-size: 0.85rem;
+  }
+
+  .footer-newsletter-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 0.875rem;
   }
 
   .site-nav .nav-container {
